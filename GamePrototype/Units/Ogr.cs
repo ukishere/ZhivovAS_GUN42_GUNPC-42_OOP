@@ -1,0 +1,15 @@
+﻿namespace GamePrototype.Units
+{
+    public sealed class Ogr : Unit
+    {
+        public Ogr(string name, uint health, uint maxHealth, uint baseDamage) : base(name, health, maxHealth, baseDamage)
+        {
+        }
+
+        public override uint GetUnitDamage(string attackType = "Melee") => BaseDamage;
+
+        public override void HandleCombatComplete() => Health = MaxHealth;
+
+        protected override uint CalculateAppliedDamage(uint damage) => damage;
+    }
+}

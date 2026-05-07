@@ -4,7 +4,7 @@ namespace GamePrototype.Units
 {
     public abstract class Unit
     {
-        private const int INVENTORY_SIZE = 3;
+        private const int INVENTORY_SIZE = 4;
         private uint _health;
         private uint _maxHealth;
         protected uint BaseDamage;
@@ -47,9 +47,13 @@ namespace GamePrototype.Units
         
         protected virtual void DamageReceiveHandler() { }
         
-        public abstract uint GetUnitDamage();
+        public abstract uint GetUnitDamage(string attackType = "Melee");
 
         public abstract void HandleCombatComplete();
+
+        public virtual void ApplyDamageToArmour() { }
+
+        public virtual void ApplyDamageToWeapon() { }
 
         public virtual void AddItemToInventory(Item item) 
         {

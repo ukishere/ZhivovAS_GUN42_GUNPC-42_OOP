@@ -6,7 +6,7 @@
         {
         }
 
-        public override uint GetUnitDamage() => BaseDamage;
+        public override uint GetUnitDamage(string attackType = "Melee") => BaseDamage;
 
         public override void HandleCombatComplete() => Health = MaxHealth;
 

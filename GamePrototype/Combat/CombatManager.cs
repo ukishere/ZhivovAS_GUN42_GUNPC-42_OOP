@@ -47,22 +47,28 @@ namespace GamePrototype.Combat
                 // player hit
                 case RockPaperScissors.Rock when enemyInput == RockPaperScissors.Scissors:
                     ApplyDamage(player, enemy);
+                    //player.ApplyDamageToWeapon();
                     break;
                 case RockPaperScissors.Scissors when enemyInput == RockPaperScissors.Paper:
                     ApplyDamage(player, enemy);
+                    //player.ApplyDamageToWeapon();
                     break;
                 case RockPaperScissors.Paper when enemyInput == RockPaperScissors.Rock:
                     ApplyDamage(player, enemy);
+                    //player.ApplyDamageToWeapon();
                     break;
                 // enemy hit
                 case RockPaperScissors.Scissors when enemyInput == RockPaperScissors.Rock:
                     ApplyDamage(enemy, player);
+                    player.ApplyDamageToArmour();
                     break;
                 case RockPaperScissors.Paper when enemyInput == RockPaperScissors.Scissors:
                     ApplyDamage(enemy, player);
+                    player.ApplyDamageToArmour();
                     break;
                 case RockPaperScissors.Rock when enemyInput == RockPaperScissors.Paper:
                     ApplyDamage(enemy, player);
+                    player.ApplyDamageToArmour();
                     break;
                 default:
                     Console.WriteLine("Combatants tried to hit, but missed :(");
@@ -70,9 +76,30 @@ namespace GamePrototype.Combat
             }
         }
 
+        private string WeaponCheck()
+        {
+            Console.WriteLine("If you want to use your ranged weapon press y");
+            return Console.ReadLine();
+        }
+
         private void ApplyDamage(Unit attacker, Unit defender)
         {
-            defender.ApplyDamage(attacker.GetUnitDamage());
+            if (attacker is Player)
+            {
+                string attackType = WeaponCheck();
+                if (attackType?.ToLower() == "y")
+                {
+                    defender.ApplyDamage(attacker.GetUnitDamage("Ranged"));
+                }
+                else
+                {
+                    defender.ApplyDamage(attacker.GetUnitDamage("Melee"));
+                    attacker.ApplyDamageToWeapon();
+                }
+            }
+            else
+                defender.ApplyDamage(attacker.GetUnitDamage());
+            
             Console.WriteLine($"{attacker.Name} hits {defender.Name}. {defender.Name} health {defender.Health}/{defender.MaxHealth}");
             if (defender.Health == 0) 
             {

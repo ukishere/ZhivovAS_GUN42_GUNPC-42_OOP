@@ -23,10 +23,23 @@ namespace GamePrototype.Game
         private void Initialize()
         {
             Console.WriteLine("Welcome, player!");
-            _dungeon = DungeonBuilder.BuildDungeon();
             Console.WriteLine("Enter your name");
-            _player = UnitFactoryDemo.CreatePlayer(Console.ReadLine());
+            _player = UnitFactory.CreatePlayer(Console.ReadLine());
             Console.WriteLine($"Hello {_player.Name}");
+            Console.WriteLine("1 Easy or 2 Hard?");
+            if (Enum.TryParse<Difficulty>(Console.ReadLine(), out var difficulty)) 
+            {
+                if (difficulty == Difficulty.Hard)
+                {
+                    Console.WriteLine("Hard dungeon");
+                    _dungeon = DungeonBuilderHard.BuildDungeon();
+                }
+                else
+                {
+                    Console.WriteLine("Easy dungeon");
+                    _dungeon = DungeonBuilder.BuildDungeon();
+                }
+            }
         }
 
         private void StartGameLoop()
@@ -95,7 +108,6 @@ namespace GamePrototype.Game
             }
         }
 
-        
         #endregion
     }
 }

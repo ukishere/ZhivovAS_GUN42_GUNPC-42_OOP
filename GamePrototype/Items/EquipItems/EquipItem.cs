@@ -12,12 +12,18 @@ namespace GamePrototype.Items.EquipItems
 
         public abstract EquipSlot Slot { get; }
 
-        protected EquipItem(uint maxDurability, string name) : base(name) => _maxDurability = maxDurability;
+        public uint MaxDurability => _maxDurability;
+
+        protected EquipItem(uint maxDurability, string name) : base(name)
+        {
+            _maxDurability = maxDurability;
+            _durability = maxDurability;
+        }
 
         public void ReduceDurability(uint delta) => _durability -= delta;
 
         public void Repair(uint delta) => 
-            _durability += _durability + delta > _maxDurability 
+            _durability = _durability + delta > _maxDurability
             ? _maxDurability 
             : _durability + delta;
     }
